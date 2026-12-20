@@ -1,17 +1,18 @@
 "use strict";
 
-// 1. Оголоси функцію з трьома параметрами у порядку з ТЗ.
-// 2. Обчисли загальну ширину за формулою content + padding * 2 + border * 2.
-// 3. Поверни результат оператором return.
-// 4. Додай після функції три виклики console.log з ТЗ.
-// 5. Перевір не лише значення, а й тип результату: функція має повертати число.
-// 6. Перевір випадки з дробовими значеннями та з нулями.
-
-function getElementWidth(content, padding, border) {
-  const fullWidth = content + padding * 2 + border * 2;
-  return fullWidth;
+function checkForSpam(message) {
+  const lowerCaseMessage = message.toLowerCase();
+  if (lowerCaseMessage.includes("spam") || lowerCaseMessage.includes("sale")) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
-console.log(getElementWidth(50, 8, 4)); // 74
-console.log(getElementWidth(60, 12, 8.5)); // 101
-console.log(getElementWidth(200, 0, 0)); // 200
+console.log(checkForSpam("Latest technology news")); // false
+console.log(checkForSpam("JavaScript weekly newsletter")); // false
+console.log(checkForSpam("Get best sale offers now!")); // true
+console.log(checkForSpam("Amazing SalE, only tonight!")); // true
+console.log(checkForSpam("Trust me, this is not a spam message")); // true
+console.log(checkForSpam("Get rid of sPaM emails. Our book in on sale!")); // true
+console.log(checkForSpam("[SPAM] How to earn fast money?")); // true
